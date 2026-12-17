@@ -17,11 +17,22 @@ provider "aws" {
 
 locals {
   azs = ["ap-south-1a", "ap-south-1b", "ap-south-1c"]
+
+  # The tags the central policy pack requires (terraform-policies v1,
+  # 01_mandatory_tags.rego) on the stand-in VPC and subnets.
+  fixture_tags = {
+    Environment = "prod"
+    Project     = "network-foundation"
+    Owner       = "platform@example.com"
+    CostCenter  = "PLATFORM"
+    ManagedBy   = "terraform"
+    Repo        = "https://github.com/devotica-labs/terraform-aws-nlb"
+  }
 }
 
 resource "aws_vpc" "this" {
   cidr_block = "10.0.0.0/16"
-  tags       = { Name = "ci-nlb-vpc" }
+  tags       = merge(local.fixture_tags, { Name = "ci-nlb-vpc" })
 }
 
 resource "aws_subnet" "private" {
@@ -29,7 +40,7 @@ resource "aws_subnet" "private" {
   vpc_id            = aws_vpc.this.id
   availability_zone = each.value
   cidr_block        = cidrsubnet("10.0.0.0/16", 8, index(local.azs, each.value))
-  tags              = { Name = "ci-nlb-${each.value}" }
+  tags              = merge(local.fixture_tags, { Name = "ci-nlb-${each.value}" })
 }
 
 module "nlb" {
