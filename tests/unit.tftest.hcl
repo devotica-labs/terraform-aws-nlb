@@ -17,7 +17,7 @@ variables {
     tls-443 = {
       port             = 443
       protocol         = "TLS"
-      certificate_arn  = "arn:aws:acm:ap-south-1:123456789012:certificate/11111111-1111-1111-1111-111111111111"
+      certificate_arn  = "arn:aws:acm:ap-south-1:111122223333:certificate/11111111-1111-1111-1111-111111111111"
       target_group_key = "app-tls"
     }
   }
@@ -145,7 +145,7 @@ run "target_group_per_key" {
 run "alarms_created_when_sns_set" {
   command = plan
   variables {
-    alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:123456789012:network-alerts"
+    alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:111122223333:network-alerts"
   }
   assert {
     condition     = length(aws_cloudwatch_metric_alarm.unhealthy_host_count) == 2 && length(aws_cloudwatch_metric_alarm.target_reset_count) == 1 && length(aws_cloudwatch_metric_alarm.port_allocation_errors) == 1
@@ -258,7 +258,7 @@ run "reject_weak_ssl_policy" {
       tls-443 = {
         port             = 443
         protocol         = "TLS"
-        certificate_arn  = "arn:aws:acm:ap-south-1:123456789012:certificate/11111111-1111-1111-1111-111111111111"
+        certificate_arn  = "arn:aws:acm:ap-south-1:111122223333:certificate/11111111-1111-1111-1111-111111111111"
         ssl_policy       = "ELBSecurityPolicy-2016-08"
         target_group_key = "app"
       }
@@ -302,7 +302,7 @@ run "reject_listener_unknown_target_group" {
 run "reject_listener_protocol_mismatch" {
   command = plan
   variables {
-    listeners     = { tls-443 = { port = 443, protocol = "TLS", certificate_arn = "arn:aws:acm:ap-south-1:123456789012:certificate/11111111-1111-1111-1111-111111111111", target_group_key = "dns" } }
+    listeners     = { tls-443 = { port = 443, protocol = "TLS", certificate_arn = "arn:aws:acm:ap-south-1:111122223333:certificate/11111111-1111-1111-1111-111111111111", target_group_key = "dns" } }
     target_groups = { dns = { port = 53, protocol = "UDP", target_type = "ip", health_check_port = "8053" } }
   }
   expect_failures = [aws_lb.this]
