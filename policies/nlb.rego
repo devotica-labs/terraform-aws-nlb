@@ -66,10 +66,9 @@ deny contains sprintf("%s: access logs must be enabled", [rc.address]) if {
 
 access_log_enabled(_, _, l) if flag_true(l, "enabled")
 
+# Read with a path: object.get on an array is a type error in OPA 1.x.
 access_log_enabled(rc, i, _) if {
-	logs_unknown := object.get(object.get(rc.change, "after_unknown", {}), "access_logs", [])
-	is_array(logs_unknown)
-	object.get(object.get(logs_unknown, i, {}), "enabled", false) == true
+	object.get(object.get(rc.change, "after_unknown", {}), ["access_logs", i, "enabled"], false) == true
 }
 
 # 3. Required tags. A module-set tag that is only known at apply counts as set; a
