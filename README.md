@@ -153,7 +153,7 @@ module "nlb" {
 resource "aws_vpc_endpoint_service" "payments_api" {
   network_load_balancer_arns = [module.nlb.nlb_arn]
   acceptance_required        = true
-  allowed_principals         = ["arn:aws:iam::444455556666:root"]
+  allowed_principals         = ["arn:aws:iam::222233334444:root"]
 }
 ```
 

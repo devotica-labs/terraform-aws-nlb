@@ -47,7 +47,7 @@ module "nlb" {
     tls-443 = {
       port             = 443
       protocol         = "TLS"
-      certificate_arn  = "arn:aws:acm:ap-south-1:123456789012:certificate/11111111-1111-1111-1111-111111111111"
+      certificate_arn  = "arn:aws:acm:ap-south-1:111122223333:certificate/11111111-1111-1111-1111-111111111111"
       target_group_key = "app"
     }
   }
@@ -56,7 +56,7 @@ module "nlb" {
     app = { port = 8443, protocol = "TCP", target_type = "ip" }
   }
 
-  alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:123456789012:example-network-alerts"
+  alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:111122223333:example-network-alerts"
 
   tags = {
     Project    = "network-foundation"

@@ -14,7 +14,7 @@ variables {
   cross_zone_load_balancing = "off"
   listeners                 = { tcp-8080 = { port = 8080, protocol = "TCP", target_group_key = "app" } }
   target_groups             = { app = { port = 8080, protocol = "TCP", target_type = "ip" } }
-  alarm_sns_topic_arn       = "arn:aws:sns:ap-south-1:123456789012:network-alerts"
+  alarm_sns_topic_arn       = "arn:aws:sns:ap-south-1:111122223333:network-alerts"
   tags                      = { Project = "payments", Owner = "platform", CostCenter = "PLATFORM" }
 }
 
